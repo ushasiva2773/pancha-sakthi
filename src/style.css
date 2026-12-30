@@ -177,8 +177,7 @@ nav a:hover, nav a.active { color: var(--green); border-color: var(--lime); }
 .contact-list .icon { color: var(--lime); }
 form { display: grid; gap: 1rem; }
 label { display: grid; gap: .35rem; font-weight: 700; font-size: .9rem; }
-input, select, textarea { width: 100%; font: 500 1rem var(--sans); padding: .8rem 1rem; border: 1px solid #c4d3c9; border-radius: 12px; background: #fff; color: var(--ink); }
-textarea { resize: vertical; }
+input, select { width: 100%; font: 500 1rem var(--sans); padding: .8rem 1rem; border: 1px solid #c4d3c9; border-radius: 12px; background: #fff; color: var(--ink); }
 .form-status { font-size: .88rem; overflow-wrap: anywhere; }
 
 /* Footer */

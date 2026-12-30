@@ -105,13 +105,13 @@ const status = $('#formStatus')
 form.addEventListener('submit', async (event) => {
   event.preventDefault()
   const values = Object.fromEntries(new FormData(form))
-  const { name, phone, interest, message } = values
+  const { name, email, phone, interest } = values
 
   if (!googleForm) {
     const subject = encodeURIComponent(`${interest} - ${name}`)
-    const body = encodeURIComponent(`${message}\n\nName: ${name}\nPhone: ${phone}`)
+    const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nEmail: ${email}`)
     window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`
-    status.textContent = `Your email app should open with the message ready. Press send there. If nothing opens, write to ${EMAIL}.`
+    status.textContent = `Your email app should open with your details ready. Press send there. If nothing opens, write to ${EMAIL}.`
     return
   }
 
@@ -120,7 +120,7 @@ form.addEventListener('submit', async (event) => {
   try {
     await sendToGoogleForm(values)
     form.reset()
-    status.textContent = 'Thank you. Your message has been submitted. If it is urgent, please call +91 80560 12557.'
+    status.textContent = 'Thank you. Your details have been submitted. If it is urgent, please call +91 80560 12557.'
   } catch {
     status.textContent = 'Could not send. Please check your connection and try again, or call +91 80560 12557.'
   } finally {

@@ -1,7 +1,7 @@
 // Sends the website's own contact form into a Google Form.
 // VITE_GOOGLE_FORM_URL is a "pre-filled link" whose answers are the words
-// NAME, PHONE, INTEREST and MESSAGE, which tells us the ID of each question.
-const FIELDS = ['name', 'phone', 'interest', 'message']
+// NAME, EMAIL, PHONE and INTEREST, which tells us the ID of each question.
+const FIELDS = ['name', 'email', 'phone', 'interest']
 
 function parse(text) {
   try {
@@ -24,7 +24,7 @@ const value = (import.meta.env.VITE_GOOGLE_FORM_URL || '').trim()
 export const googleForm = parse(value)
 
 if (value && !googleForm) {
-  console.warn('VITE_GOOGLE_FORM_URL is not a pre-filled link with NAME, PHONE, INTEREST and MESSAGE. Using email instead.')
+  console.warn('VITE_GOOGLE_FORM_URL is not a pre-filled link with NAME, EMAIL, PHONE and INTEREST. Using email instead.')
 }
 
 // Google does not let other sites read its reply, so this only fails
